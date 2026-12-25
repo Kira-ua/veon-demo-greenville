@@ -26,7 +26,7 @@ const { lang, title, description, rec } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#E4EBDD" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} type="image/svg+xml" />
     {[geoCyr, geoLat, golosCyr, golosLat].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />
   </head>
