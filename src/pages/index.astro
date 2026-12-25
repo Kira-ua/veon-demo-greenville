@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Energy from "../components/Energy.astro";
+import Deals from "../components/Deals.astro";
+import Cycle from "../components/Cycle.astro";
+import Housing from "../components/Housing.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { offices, socials } from "../data/site";
+
+const description = "Група компаній Greenville: сонячна й вітрова енергетика в Україні, Польщі та Хорватії, житлові комплекси у Львові та Києві. Офіси у Львові та Варшаві.";
+const place = (o: typeof offices.lviv, country: string) => ({ "@type": "PostalAddress", addressCountry: country, addressLocality: o.city, streetAddress: o.address });
+const org = {
+  "@type": "Organization",
+  "@id": "#organization",
+  name: "Greenville",
+  description,
+  address: [place(offices.lviv, "UA"), place(offices.warsaw, "PL")],
+  contactPoint: [offices.lviv, offices.warsaw].map((o) => ({ "@type": "ContactPoint", contactType: `Офіс, ${o.city}`, telephone: o.telHref.slice(4), email: o.mail })),
+  sameAs: socials.map((s) => s.href),
+};
+// No url fields yet: the address of the new site is set at launch.
+const site = { "@type": "WebSite", name: "Greenville", description, inLanguage: "uk", publisher: { "@id": "#organization" } };
+const jsonld = { "@context": "https://schema.org", "@graph": [org, site] };
+---
+<Base lang="uk" title="Greenville — відновлювана енергетика та житлові комплекси" description={description} rec="U-R007,R-101,R-103,SEO-R-003,SEO-R-004,SEO-R-007">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
+  <Header slot="header" />
+  <Hero />
+  <Energy />
+  <Deals />
+  <Cycle />
+  <Housing />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

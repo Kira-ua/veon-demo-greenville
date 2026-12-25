@@ -1,0 +1,14 @@
+---
+// The plot at one of four stages. Geometry is defined once in Cycle.astro.
+interface Props { stage: 1 | 2 | 3 | 4; class?: string; }
+const { stage, class: cls } = Astro.props;
+---
+<div class:list={["plan", cls]} data-stage={stage} aria-hidden="true">
+  <svg viewBox="0 0 580 420" focusable="false">
+    <use href="#plan-shape" class="plan__ground" />
+    <g clip-path="url(#plan-clip)"><path d="M0 235L600 190" class="plan__road" /></g>
+    <use href="#plan-shape" class="plan__dash" />
+    <use href="#plan-shape" class="plan__line" />
+  </svg>
+  <svg viewBox="0 0 580 420" class="plan__rows" focusable="false"><use href="#plan-rows" /></svg>
+</div>

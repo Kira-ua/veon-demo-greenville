@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import stand from "../assets/rebuild-ukraine-2026.jpg";
+import { nb, note } from "../data/site";
+---
+<Section id="deals" rec="U-R010" class="deals on-dark" labelledby="deals-title">
+  <h2 id="deals-title">{nb("Київстар купив шість сонячних станцій на 105 МВт")}</h2>
+  <p class="deals__intro">{nb("Станції розташовані у Львівській області. Групі належали 65 МВт зі 105. Угода 2026 року.")}</p>
+  <div class="split deals__split">
+    <figure>
+      <div class="cut cut--left"><Photo src={stand} alt="Люди за столом на стенді Greenville у виставковій залі" widths={[480, 800, 1280]} sizes="(max-width: 700px) max(100vw, 350px), 800px" /></div>
+      <figcaption>Стенд Greenville на ReBuild Ukraine 2026, Варшава</figcaption>
+    </figure>
+    <div class="split__text">
+      <h3>mBank і KUKE</h3>
+      <p>{nb("Понад 40 млн злотих фінансування від mBank на перші сонячні станції в Польщі. KUKE надала часткову гарантію.")}</p>
+      <h3>ONDE</h3>
+      <p>{nb("Генеральний підрядник нашого першого сонячного проєкту в Польщі.")}</p>
+      <p class="deals__more"><FutureLink note={note.section}>Усі новини</FutureLink></p>
+    </div>
+  </div>
+</Section>

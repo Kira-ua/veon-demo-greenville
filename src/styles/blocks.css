@@ -1,0 +1,253 @@
+/* Layout of the homepage: plots with 11.5deg edges, roads between them. */
+main { --gutter: max(var(--pad), calc((100cqw - var(--page-max)) / 2 + var(--pad))); }
+.photo { display: block; width: 100%; height: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.block { padding: var(--block-gap) var(--gutter) 0; }
+
+/* Shared shapes. --h is the height of the plot, --lx the horizontal shift of its edge. */
+.cut { --lx: calc(var(--h) * var(--lean)); height: var(--h); overflow: hidden; }
+.cut--left { clip-path: polygon(0 0, 100% 0, calc(100% - var(--lx)) 100%, 0 100%); }
+.cut--right { clip-path: polygon(var(--lx) 0, 100% 0, 100% 100%, 0 100%); }
+.plots { --lx: calc(var(--h) * var(--lean)); display: flex; }
+.plot { position: relative; flex: 1 1 0; min-width: 0; height: var(--h); clip-path: polygon(var(--lx) 0, 100% 0, calc(100% - var(--lx)) 100%, 0 100%); }
+.plot + .plot { margin-left: calc(var(--road) - var(--lx)); }
+.plot:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--lx)) 100%, 0 100%); }
+.plot:last-child { clip-path: polygon(var(--lx) 0, 100% 0, 100% 100%, 0 100%); }
+.split { --cols: min(58%, 800px); display: grid; grid-template-columns: var(--cols) minmax(0, 1fr); margin-inline: calc(var(--gutter) * -1); }
+.split figcaption { padding-left: var(--gutter); margin-top: var(--s-3); }
+.split__text { padding-right: var(--gutter); }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 30; background: var(--color-bg); }
+.header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); height: var(--header-h); max-width: var(--page-max); margin-inline: auto; padding-inline: var(--pad); font-size: 16px; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; flex: none; }
+.logo img { width: 164px; height: 24px; }
+.nav, .nav ul { display: flex; align-items: center; }
+.nav { gap: clamp(16px, 2vw, 32px); }
+.nav ul { gap: clamp(16px, 1.8vw, 28px); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.nav a:active { color: var(--color-deep); }
+.nav__tel { font-weight: 600; }
+.nav__lang { margin-right: calc(var(--s-4) * -1); }
+.nav .future-link__note { bottom: auto; top: 100%; left: auto; right: 0; }
+.icon-btn, .menu-btn { display: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: inherit; }
+.menu-btn { margin-right: calc(var(--s-3) * -1); padding: 0 var(--s-3); border: 0; background: none; font: 600 16px/1 var(--font-body); cursor: pointer; }
+.menu-btn:active { transform: translateY(1px); }
+@media (hover: hover) { .menu-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+@media (max-width: 1199px) {
+  .js .nav { display: none; }
+  .icon-btn { display: inline-flex; margin-left: auto; }
+  .js .menu-btn { display: inline-flex; }
+  .header__in { gap: var(--s-2); }
+  html:not(.js) .header { position: static; }
+  html:not(.js) .header__in { height: auto; flex-wrap: wrap; padding-block: var(--s-2); }
+  html:not(.js) .nav, html:not(.js) .nav ul { flex-wrap: wrap; row-gap: 0; }
+  html:not(.js) .icon-btn { display: none; }
+}
+@media (max-width: 700px) { .logo img { width: 136px; height: 20px; } }
+
+/* Menu */
+html:has(.menu[open]) { overflow-y: hidden; }
+.menu { width: 100%;  max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--pad) var(--s-5); border: 0; background: var(--color-accent); color: var(--color-accent-ink); --ring: var(--color-on-dark); overflow-y: auto; overscroll-behavior: contain; }
+.menu[open] { display: flex; flex-direction: column; }
+.menu__top { display: flex; align-items: center; justify-content: flex-end; min-height: var(--header-h); }
+.menu .menu-btn { display: inline-flex; }
+.menu nav a, .menu nav .future-link { min-height: 52px; display: inline-flex; align-items: center; font: 600 28px/1.1 var(--font-display); letter-spacing: -.02em; text-decoration: none; }
+.menu nav .future-link { font-weight: 400; }
+.menu nav .future-link__note { bottom: auto; top: calc(100% - 4px); letter-spacing: 0; }
+.menu__foot { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding-top: var(--s-5); }
+.menu__foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
+.menu__lang { display: flex; gap: var(--s-2); }
+
+/* 1. Hero */
+.hero { --H: clamp(640px, 100svh - 100px, 860px); --h: calc(var(--H) * .42); display: grid; grid-template-rows: minmax(min-content, 1fr) var(--h); gap: var(--road); min-height: var(--H); max-width: var(--page-max); margin-inline: auto; padding-inline: var(--plan-edge); }
+.hero__top { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); padding: 44px var(--s-7); background: var(--color-accent); color: var(--color-accent-ink); --ring: var(--color-on-dark); }
+.hero h1 { max-width: 15.5em; }
+.hero__low { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-7); }
+.hero__low .lead { max-width: 31em; }
+.plot--link { display: block; background: var(--color-plot-empty); text-decoration: none; --ring: var(--color-on-dark); }
+.plot__photo { display: block; height: 100%; overflow: hidden; }
+.plot__photo--solar img, .energy__photo img { filter: saturate(.8); }
+.plot__label { position: absolute; left: 0; bottom: 0; padding: var(--s-3) var(--s-7) var(--s-4); background: var(--color-deep); color: var(--color-on-dark); font: 600 28px/1.25 var(--font-display); letter-spacing: -.02em; }
+.plot--housing .plot__label { left: auto; right: 0; background: var(--color-housing); }
+/* The plot is clipped, so its focus ring is drawn inside the label. */
+.plot--link:focus-visible { outline-color: transparent; }
+.plot--link:focus-visible .plot__label { outline: 3px solid var(--ring); outline-offset: -8px; }
+.hero__num { flex: 0 0 calc(clamp(250px, 27.8vw, 400px) + var(--lx)); display: flex; flex-direction: column; padding: 36px 0 0 calc(var(--lx) + 24px); background: var(--color-deep); color: var(--color-on-dark); }
+.hero__figure { display: block; font: 600 clamp(38px, 4.45vw, 64px)/1.04 var(--font-display); letter-spacing: -.025em; }
+.hero__caption { display: block; max-width: 17em; margin-top: var(--s-3); padding-right: var(--s-6); font-size: 17px; line-height: 1.4; }
+.hero__num svg { flex: none; margin: auto 0 28px calc(8px - var(--lx)); max-width: none; fill: none; stroke: var(--color-tick-on-deep); stroke-width: 1; }
+@media (max-width: 1359px), (max-height: 879px) { .hero__num svg { display: none; } }
+@media (max-height: 800px) { .hero__top { padding-block: var(--s-6); } }
+
+/* 2. Energy */
+.energy__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: end; }
+.energy__head p { max-width: 34em; margin-top: var(--s-5); }
+.energy__photo { --h: 300px; margin-right: calc(var(--gutter) * -1); }
+.country { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-8); }
+.country ul { container-type: inline-size; }
+.country li + li { margin-top: var(--s-6); }
+.country li p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-3); max-width: none; margin-bottom: var(--s-3); }
+.mw { font: 600 var(--fs-h3)/1.06 var(--font-display); letter-spacing: -.025em; white-space: nowrap; }
+.ticks { --u: min(6.6px, 100cqw / 156); display: flex; width: fit-content; }
+.ticks svg { flex: none; width: calc(var(--c) * var(--u)); max-width: none; height: 64px; transform: skewX(-11.5deg); transform-origin: 0 100%; fill: var(--color-accent); }
+.ticks--sold svg { fill: var(--color-deep); }
+.energy__more { margin-top: var(--s-7); }
+
+/* 3. Deals */
+.deals { margin-top: var(--block-gap); padding: 112px var(--gutter); background: var(--color-deep); }
+.deals h2 { max-width: 15em; }
+.deals__intro { max-width: 34em; margin-top: var(--s-5); }
+.deals__split { column-gap: var(--s-7); margin-top: var(--s-8); }
+.deals__split .cut { --h: 500px; }
+.deals__split h3 { margin-bottom: var(--s-3); }
+.deals__split p + h3 { margin-top: 44px; }
+.deals__more { margin-top: var(--s-6); }
+
+/* 4. Cycle */
+.cycle__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7); margin-top: var(--s-8); }
+.plan { position: relative; aspect-ratio: 580 / 420; }
+.plan svg { overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan--main { position: sticky; top: 120px; max-width: 580px; }
+.plan--small { display: none; }
+.plan__ground { fill: var(--color-plot-empty); }
+.plan__road, .plan__cut { stroke: var(--color-bg); stroke-width: 16; }
+.plan__row { fill: var(--color-accent); }
+.plan__dash, .plan__line { fill: none; stroke: var(--color-accent); stroke-width: 3px; }
+.plan__dash { stroke-dasharray: 12 9; }
+.plan__rows { clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%); }
+.plan[data-stage="1"] :is(.plan__road, .plan__line) { opacity: 0; }
+.plan:not([data-stage="1"]) .plan__dash { opacity: 0; }
+.plan:is([data-stage="1"], [data-stage="2"]) .plan__rows { clip-path: polygon(0 0, 0 0, -14.74% 100%, 0 100%); }
+.plan[data-stage="3"] .plan__rows { clip-path: polygon(0 0, 57.1% 0, 42.36% 100%, 0 100%); }
+.stages li { min-height: 300px; }
+.stages li:last-child { min-height: 184px; margin-bottom: var(--s-5); }
+.stages p { margin-top: var(--s-3); max-width: 34em; }
+
+/* 5. Housing */
+.city { margin-top: 88px; font-size: var(--fs-city); }
+.prostir { position: relative; margin: var(--s-5) calc(var(--gutter) * -1) 0; }
+.prostir__photo { height: 640px; }
+.prostir__plate { --h: 240px; --lx: calc(var(--h) * var(--lean)); position: absolute; left: 0; top: 400px; display: flex; flex-direction: column; justify-content: center; width: calc(var(--gutter) + 592px); height: var(--h); padding: 0 calc(var(--lx) + var(--s-5)) 0 var(--gutter); background: var(--color-housing); clip-path: polygon(0 0, 100% 0, calc(100% - var(--lx)) 100%, 0 100%); }
+.prostir__plate h4 + p { margin: var(--s-3) 0 var(--s-2); }
+.prostir > .caption { max-width: none; margin-top: var(--s-3); padding-left: var(--gutter); }
+.housing__park { column-gap: var(--s-7); margin-top: var(--s-7); }
+.housing__park .cut { --h: 440px; }
+.housing__park .split__text { align-self: end; padding-bottom: var(--s-6); }
+.housing h4 + p, .hotel h3 + p { margin-top: var(--s-3); }
+.others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); margin-top: var(--s-7); }
+.others h4 { font-size: var(--fs-name); }
+.others h4 + p { margin-top: var(--s-2); max-width: 20em; }
+.kyiv { --h: 460px; --lx: calc(var(--h) * var(--lean)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7); margin-top: var(--s-5); }
+.kyiv__photo { height: var(--h); }
+.kyiv__item:first-child .kyiv__photo { margin-right: calc((var(--s-7) - var(--road) + var(--lx)) / -2); clip-path: polygon(0 0, 100% 0, calc(100% - var(--lx)) 100%, 0 100%); }
+.kyiv__item:last-child .kyiv__photo { margin-left: calc((var(--s-7) - var(--road) + var(--lx)) / -2); clip-path: polygon(var(--lx) 0, 100% 0, 100% 100%, 0 100%); }
+.kyiv .caption { margin: var(--s-3) 0 var(--s-4); }
+@container (max-width: 1680px) {
+  .kyiv__item:first-child .kyiv__photo { margin-left: calc(var(--pad) * -1); }
+  .kyiv__item:last-child .kyiv__photo { margin-right: calc(var(--pad) * -1); }
+}
+.hotel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: center; margin-top: 88px; }
+.hotel__photo { --h: 280px; margin-right: calc(var(--gutter) * -1); }
+.awards { margin-top: var(--s-7); max-width: 44em; }
+
+/* 6. Contacts */
+.offices { --h: 440px; margin: 56px calc(var(--gutter) * -1) 0; }
+.office { padding: var(--s-7) var(--lx) 0 var(--gutter); background: var(--color-accent); color: var(--color-accent-ink); }
+.office:last-child { padding: var(--s-7) var(--s-6) 0 calc(var(--lx) + 40px); background: var(--color-deep); }
+.office h3 { font-size: clamp(44px, 4.45vw, 64px); line-height: 1; }
+.office address { display: flex; flex-direction: column; align-items: flex-start; margin-top: var(--s-6); }
+.office__tel { display: inline-flex; align-items: center; min-height: 48px; font: 600 clamp(28px, 2.36vw, 34px)/1.1 var(--font-display); letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); max-width: var(--page-max); margin-inline: auto; padding: var(--s-7) var(--pad); font-size: var(--fs-small); }
+.footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+
+/* Tablet: two entrance plots side by side, the figure below them. */
+@media (max-width: 900px) {
+  .hero { --h: 280px; display: flex; flex-direction: column; min-height: 0; }
+  .hero__top { padding: var(--s-6); }
+  .hero__plots { flex-wrap: wrap; row-gap: var(--road); }
+  .plot--link { flex: 1 1 40%; }
+  .plot.plot--housing { order: 2; margin-left: calc(var(--road) - var(--lx)); }
+  .plot.hero__num { order: 3; flex: 0 0 100%; height: auto; margin: 0; clip-path: none; padding: 20px var(--s-6); }
+  .hero__num p { display: flex; align-items: center; gap: var(--s-4); max-width: none; }
+  .hero__figure { flex: none; }
+  .hero__caption { margin: 0; padding: 0; }
+  .country, .hotel, .cycle__grid, .energy__head { grid-template-columns: minmax(0, 1fr); }
+  .country { gap: var(--s-4); margin-top: var(--s-7); }
+  .energy__head, .hotel { gap: var(--s-6); }
+  .energy__photo, .hotel__photo { clip-path: none; margin-inline: calc(var(--gutter) * -1); }
+  .split { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  .split .cut { clip-path: none; --h: 400px; }
+  .split__text { padding-inline: var(--gutter); }
+  .housing__park { row-gap: var(--s-4); }
+  .housing__park .split__text { padding-bottom: 0; }
+  .cycle__aside { display: none; }
+  .cycle__grid { margin-top: var(--s-7); }
+  .plan--small { display: block; width: 200px; margin: 0 0 var(--s-5); }
+  .stages li, .stages li:last-child { min-height: 0; }
+  .stages li:not(:last-child) { margin-bottom: var(--s-7); }
+  .links { position: relative; }
+  .links .future-link[aria-disabled="true"] { position: static; }
+  .links .future-link:not(:first-child) .future-link__note, .links .future-link__note { left: 0; right: auto; bottom: auto; top: 100%; }
+}
+@media (max-width: 700px) {
+  .hero { --h: 168px; }
+  .hero h1 { line-height: 1.08; }
+  .hero__top { gap: 20px; padding: var(--s-5) var(--s-4) 20px; }
+  .hero__low { display: block; }
+  .hero__low .btn { width: 100%; margin-top: 20px; }
+  .plot__label { padding: var(--s-2) var(--s-3); font-size: 19px; letter-spacing: -.03em; }
+  .plot.hero__num { padding-inline: var(--s-4); }
+  .hero__figure { font-size: clamp(32px, 9.75vw, 38px); }
+  .hero__caption { font-size: 15px; }
+  .energy__photo { --h: 200px; }
+  .country li p { row-gap: 2px; }
+  .mw { font-size: 30px; }
+  .ticks { --u: min(6.6px, 100cqw / 51); flex-direction: column; gap: 5px; }
+  .ticks svg { height: 26px; }
+  .deals { padding-block: var(--s-8); }
+  .deals__split { margin-top: var(--s-7); }
+  .split.deals__split .cut { --h: 260px; }
+  .city { margin-top: 56px; }
+  .prostir { margin-top: var(--s-4); }
+  .prostir__photo { height: 420px; }
+  .prostir__plate { position: static; width: auto; height: auto; padding: var(--s-5) var(--s-4) var(--s-4); clip-path: none; }
+  .split.housing__park .cut, .hotel__photo { --h: 240px; }
+  .others { grid-template-columns: minmax(0, 1fr); }
+  .kyiv { --h: 240px; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-4); }
+  .kyiv .kyiv__item .kyiv__photo { margin-inline: calc(var(--pad) * -1); clip-path: none; }
+  .hotel { margin-top: 56px; }
+  .hotel__fig { order: -1; }
+  .offices { display: block; margin-top: var(--s-6); }
+  .plots .office.plot { height: auto; margin: 0 0 var(--road); padding: var(--s-6) var(--s-4); clip-path: none; }
+  .office address { margin-top: 20px; }
+  .footer { flex-direction: column; align-items: flex-start; padding-block: var(--s-6); }
+  .footer ul { flex-direction: column; }
+  .footer p { min-height: 44px; display: flex; align-items: center; }
+}
+
+/* Motion, four effects from the concept. States without motion are the defaults above. */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Hero photos open along the plot edge. */
+  .plot__photo { animation: plot-open var(--t-open) var(--ease-out) both; }
+  .plot--housing .plot__photo { animation-delay: 90ms; }
+  /* 2. Ticks grow from left to right once. */
+  .ticks { clip-path: polygon(0 0, calc(100% + 16px) 0, calc(100% + 2px) 100%, 0 100%); transition: clip-path var(--t-draw) var(--ease-out); }
+  .js [data-reveal]:not(.is-visible) .ticks { clip-path: polygon(0 0, 0 0, -14px 100%, 0 100%); }
+  /* 3. The plan moves on with the stage being read. */
+  .plan--main :is(.plan__road, .plan__dash, .plan__line) { transition: opacity var(--t-base) var(--ease-out); }
+  .plan--main .plan__rows { transition: clip-path var(--t-base) var(--ease-out); }
+  /* 4. The photo comes closer inside its plot. */
+  @media (hover: hover) {
+    .plot__photo img { transition: transform var(--t-base) var(--ease-out); }
+    .plot--link:is(:hover, :focus-visible) img { transform: scale(1.04); }
+    .plot--link:active img { transform: scale(1); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) { .plot--housing .plot__photo { animation-delay: 0ms; } }
+@keyframes plot-open {
+  from { clip-path: polygon(0 0, 0 0, calc(var(--lx) * -1) 100%, 0 100%); }
+  to { clip-path: polygon(0 0, calc(100% + var(--lx)) 0, 100% 100%, 0 100%); }
+}

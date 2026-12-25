@@ -1,0 +1,16 @@
+---
+import FutureLink from "./FutureLink.astro";
+import ExtLink from "./ExtLink.astro";
+import logo from "../assets/logo.svg?url";
+import { note, socials } from "../data/site";
+---
+<footer class="footer">
+  <a class="logo" href="#hero" aria-label="Greenville, на початок сторінки"><img src={logo} width="164" height="24" alt="" /></a>
+  <ul class="footer__pages">
+    {["Про групу", "Сталий розвиток", "Захист персональних даних"].map((t) => <li><FutureLink note={note.section}>{t}</FutureLink></li>)}
+  </ul>
+  <ul class="footer__social" aria-label="Соцмережі">
+    {socials.map((s) => <li><ExtLink href={s.href} class="link link--plain">{s.label}</ExtLink></li>)}
+  </ul>
+  <p>© 2026 Група компаній Greenville</p>
+</footer>

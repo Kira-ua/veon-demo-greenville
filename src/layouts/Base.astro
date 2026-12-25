@@ -1,0 +1,45 @@
+---
+import "@fontsource-variable/geologica/wght.css";
+import "@fontsource-variable/golos-text/wght.css";
+import geoCyr from "@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url";
+import geoLat from "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url";
+import golosCyr from "@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url";
+import golosLat from "@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2?url";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/blocks.css";
+
+interface Props { lang: string; title: string; description: string; rec?: string; }
+const { lang, title, description, rec } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E4EBDD" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[geoCyr, geoLat, golosCyr, golosLat].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" data-rec={rec} tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style is:global>
+  /* Page guard next to the document shell: slanted plots never cause sideways scroll. */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

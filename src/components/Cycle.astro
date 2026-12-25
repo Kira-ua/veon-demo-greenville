@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+import Plan from "./Plan.astro";
+import FutureLink from "./FutureLink.astro";
+import { nb, note } from "../data/site";
+const stages = [
+  { h: "Розробка", p: "Купуємо й плануємо ділянку, отримуємо технічні умови та дозволи, проєктуємо станцію." },
+  { h: "Структурування угод", p: "Ведемо юридичні й податкові питання, залучаємо фінансування, зокрема за участю експортних кредитних агентств." },
+  { h: "Будівництво", p: "Керуємо проєктом і закупівлями, виконуємо інженерні та будівельні роботи." },
+  { h: "Експлуатація", p: "Керуємо станцією, обслуговуємо й ремонтуємо обладнання, продаємо електроенергію." },
+];
+const shape = "110,20 560,0 520,250 430,400 30,360";
+const rows = Array.from({ length: 28 }, (_, i) => `M${i * 24 + 25} 0h13l-85.5 420h-13z`).join("");
+---
+<Section id="cycle" rec="U-R002" class="block cycle" labelledby="cycle-title">
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="plan-clip"><polygon points={shape} /></clipPath>
+      <polygon id="plan-shape" points={shape} vector-effect="non-scaling-stroke" />
+      <g id="plan-rows" clip-path="url(#plan-clip)"><path d={rows} class="plan__row" /><path d="M0 235L600 190" class="plan__cut" /></g>
+    </defs>
+  </svg>
+  <h2 id="cycle-title">Від ділянки до струму</h2>
+  <div class="cycle__grid">
+    <div class="cycle__aside"><Plan stage={4} class="plan--main" /></div>
+    <div>
+      <ol class="stages">
+        {stages.map((s, i) => (
+          <li data-step={i + 1}>
+            <Plan stage={(i + 1) as 1 | 2 | 3 | 4} class="plan--small" />
+            <h3>{s.h}</h3>
+            <p>{nb(s.p)}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="links"><a class="link" href="#contacts">Обговорити проєкт</a><FutureLink note={note.section}>Про групу</FutureLink></p>
+    </div>
+  </div>
+</Section>
+<script src="../scripts/plan.ts"></script>

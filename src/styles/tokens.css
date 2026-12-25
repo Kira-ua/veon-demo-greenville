@@ -1,0 +1,65 @@
+/* Hallmark · shape: site plan of plots and roads · genre: editorial · theme: custom · job: hire · idea: "Усе, що робить Greenville, починається з ділянки землі: на одній стають ряди панелей, на іншій — будинки" · vibe: "план територій згори, чіткі межі, спокійний зелений"
+ * paper: #E4EBDD · accent: #2E7640 · display: Geologica · body: Golos Text · hero: green plot with the statement, three slanted plots below (energy, portfolio figure, housing) · nav: one text row with phone · footer: one line · imagery: client photos · signature: fields of ticks where one tick is one megawatt
+ * axes: light/sans/green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: rhythm of the housing block, solved by different photo scale per city */
+/* Hallmark · waive 23 · posture: committed · the approved concept makes the logo green the large plot of the first screen */
+/* Hallmark · waive 24b · tick row gap 5px is set in concept.md · one tick is one megawatt, the row rhythm belongs to the graphic */
+/* Hallmark · waive 39b · one 56px action in the hero, hit target above 44px · button height is set in concept.md */
+/* Hallmark · waive 59 · only the one-line footer sits at 48px, content blocks keep 128px · footer spacing is set in concept.md */
+/* Hallmark · dismissed 11 · the photo moves only inside its clipped plot · effect 4 of the approved concept */
+/* Hallmark · answered F15 · the 24px gap is the label column of the country rows, the content sections share 48px */
+/* Source: design/concept.md and design/tokens.json. */
+:root {
+  --color-bg: #E4EBDD;
+  --color-text: #14281A;
+  --color-text-muted: #47594B;
+  --color-accent: #2E7640;
+  --color-accent-ink: #FAFCF7;
+  --color-deep: #17402A;
+  --color-housing: #A63E27;
+  --color-on-dark: #FAFCF7;
+  --color-plot-empty: #CBD9C1;
+  --color-tick-on-deep: #8FBF8A;
+
+  --font-display: "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text Variable", "Golos Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(40px, 5.55vw, 84px);
+  --fs-h2: clamp(38px, 4.45vw, 64px);
+  --fs-city: clamp(36px, 3.9vw, 56px);
+  --fs-h3: clamp(28px, 2.5vw, 36px);
+  --fs-name: 22px;
+  --fs-lead: 20px;
+  --fs-body: 18px;
+  --fs-small: 16px;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 128px;
+  --page-max: 1680px;
+  --pad: var(--s-7);
+  --block-gap: var(--s-9);
+  --plan-edge: var(--s-5);
+  --road: 12px;
+  --lean: .2035; /* tan 11.5deg, the slant of the Greenville logo */
+  --header-h: 76px;
+  --radius: 0;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 180ms;
+  --t-base: 500ms;
+  --t-open: 700ms;
+  --t-draw: 900ms;
+}
+@media (max-width: 900px) {
+  :root { --pad: var(--s-6); }
+}
+@media (max-width: 700px) {
+  :root {
+    --fs-h1: clamp(30px, 9.23vw, 36px);
+    --fs-h2: clamp(32px, 9.75vw, 38px);
+    --fs-lead: 17px; --fs-body: 17px; --fs-small: 15px;
+    --pad: var(--s-4); --block-gap: var(--s-8); --plan-edge: var(--s-2); --road: 6px; --header-h: 60px;
+    --t-open: 500ms; --t-draw: 600ms;
+  }
+}
+/* System fallbacks with the width of the web fonts, so the swap does not move text. */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600; size-adjust: 103%; }
+@font-face { font-family: "Golos Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 400; size-adjust: 105%; }

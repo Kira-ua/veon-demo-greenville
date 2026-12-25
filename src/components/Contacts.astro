@@ -1,0 +1,21 @@
+---
+import Section from "./Section.astro";
+import ExtLink from "./ExtLink.astro";
+import { nb, offices } from "../data/site";
+---
+<Section id="contacts" rec="U-R006,SEO-R-011" class="block contacts" labelledby="contacts-title">
+  <h2 id="contacts-title">Два офіси: Львів і&nbsp;Варшава</h2>
+  <div class="plots offices">
+    {Object.values(offices).map((o) => (
+      <div class="plot office on-dark">
+        <h3>{o.city}</h3>
+        <address>
+          <a class="office__tel" href={o.telHref}>{o.tel}</a>
+          <a class="link" href={`mailto:${o.mail}`}>{o.mail}</a>
+          <p>{nb(o.address)}</p>
+          <ExtLink href={o.map} label={`офіс, ${o.city}`}>Показати на карті</ExtLink>
+        </address>
+      </div>
+    ))}
+  </div>
+</Section>

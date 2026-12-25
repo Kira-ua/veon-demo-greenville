@@ -1,0 +1,42 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Ticks from "./Ticks.astro";
+import FutureLink from "./FutureLink.astro";
+import solar from "../assets/solar-29.jpg";
+import { nb, note } from "../data/site";
+type Row = { n: number; mw: string; text: string; stage: "works" | "sold" | "plan" };
+const countries: { name: string; rows: Row[] }[] = [
+  { name: "Україна", rows: [
+    { n: 105, mw: "105 МВт", text: "Сонце. Продано стратегічному інвестору", stage: "sold" },
+    { n: 5, mw: "5 МВт", text: "Сонце. Працює, експлуатуємо самі", stage: "works" },
+    { n: 154, mw: "154 МВт", text: "Вітер. Три проєкти готуємо до будівництва", stage: "plan" },
+    { n: 150, mw: "150 МВт", text: "Вітер. Розробили й продали проєкт", stage: "sold" },
+  ] },
+  { name: "Польща", rows: [{ n: 23, mw: "понад 23 МВт", text: "Сонце. Працює", stage: "works" }] },
+  { name: "Хорватія", rows: [{ n: 78, mw: "78 МВт", text: "Сонце. У розробці та підготовці", stage: "plan" }] },
+];
+---
+<Section id="energy" rec="U-R004" class="block energy" labelledby="energy-title">
+  <div class="energy__head">
+    <div>
+      <h2 id="energy-title">{nb("Енергетика у трьох країнах")}</h2>
+      <p>{nb("Одна риска — один мегават. Біля кожної цифри написано, на якій стадії проєкт. Тут показано частину портфеля.")}</p>
+    </div>
+    <div class="cut cut--right energy__photo"><Photo src={solar} alt="Ряди сонячних панелей, вигляд згори" widths={[480, 800, 1200]} sizes="(max-width: 700px) max(100vw, 360px), (max-width: 900px) 100vw, max(42vw, 540px)" /></div>
+  </div>
+  {countries.map((c) => (
+    <div class="country">
+      <h3>{c.name}</h3>
+      <ul>
+        {c.rows.map((r) => (
+          <li data-reveal>
+            <p><span class="mw">{nb(r.mw)}</span> <span>{nb(r.text)}</span></p>
+            <Ticks n={r.n} stage={r.stage} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p class="energy__more"><FutureLink note={note.section}>Усі проєкти ВДЕ</FutureLink></p>
+</Section>
